@@ -59,13 +59,13 @@ def read_root():
 
 @app.post("/classify")
 def classify(file: UploadFile = File(...)):
-    return "hi"
+  
     if not file.content_type.startswith("image/"):
         raise HTTPException(status_code=400, detail="File must be an image")
     
     prediction = classify_image(file.file)
     predictions = prediction["predictions"]
-    return "hi"
+
     classes = [pred["class"] for pred in predictions]
     if "PAPER" in classes:
         return 1
